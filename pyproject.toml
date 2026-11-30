@@ -3,27 +3,23 @@ name = "call-me-maybe"
 version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = [
+    "llm-sdk",
     "numpy",
     "pydantic",
-    "torch",
-    "transformers",
-    "huggingface-hub",
-    "tqdm",
 ]
 
-[project.optional-dependencies]
-dev = ["flake8", "mypy"]
+[dependency-groups]
+dev = [
+    "flake8",
+    "mypy",
+]
 
 [tool.mypy]
-exclude = ["^\\.venv/", "^llm_sdk"]
+exclude = ["^llm_sdk/", "^\\.venv/"]
 
-
-#intentar descargar del torch solo lo del cpu
-
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
+[[tool.mypy.overrides]]
+module = ["llm_sdk", "llm_sdk.*"]
+follow_imports = "skip"
 
 [tool.uv.sources]
-torch = { index = "pytorch-cpu" }
+llm-sdk = { path = "llm_sdk" }
